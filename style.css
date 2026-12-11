@@ -369,8 +369,51 @@ details p { margin: 0; padding: 0 22px 20px; color: var(--ink-2); }
 
 /* Support and footer */
 
-.section--support { text-align: center; padding-bottom: 96px; }
-.section--support .button { margin-top: 28px; }
+.section--support { padding-bottom: 96px; }
+
+.contact {
+  margin-top: 40px;
+  padding: 26px;
+  border-radius: 24px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.contact__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.field { display: block; margin-bottom: 16px; }
+.field span { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+
+.field input,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(8, 9, 32, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition: box-shadow 0.15s ease;
+}
+.field textarea { resize: vertical; min-height: 130px; }
+.field input::placeholder,
+.field textarea::placeholder { color: var(--ink-3); opacity: 0.8; }
+.field input:focus,
+.field textarea:focus { outline: none; box-shadow: inset 0 0 0 1px var(--blue), 0 0 0 3px rgba(122, 167, 255, 0.25); }
+
+.contact__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.contact__foot { display: flex; align-items: center; justify-content: flex-end; gap: 16px; flex-wrap: wrap; }
+.contact__foot .button { border: 0; cursor: pointer; font-family: inherit; }
+.contact__foot .button:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+.contact__status { margin: 0 auto 0 0; font-size: 14.5px; color: var(--ink-2); }
+.contact__status[data-tone="error"] { color: #ff9aa8; }
+.contact__status[data-tone="done"] { color: var(--teal); }
+
+.contact__note { margin: 18px 0 0; text-align: center; font-size: 14px; color: var(--ink-3); }
 
 .foot { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--ink-3); font-size: 14px; }
 .foot__row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
@@ -385,6 +428,8 @@ details p { margin: 0; padding: 0 22px 20px; color: var(--ink-2); }
   .demo { margin-top: 40px; }
   .demo__screen { border-radius: 14px; }
   .demo__divider { display: none; }
+  .contact { padding: 20px; }
+  .contact__row { grid-template-columns: 1fr; gap: 0; }
   .section { padding-top: 72px; }
 }
 

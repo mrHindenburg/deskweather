@@ -17,6 +17,7 @@
   <meta property="og:url" content="https://mrhindenburg.github.io/deskweather/">
   <link rel="stylesheet" href="style.css">
   <script src="demo.js" defer></script>
+  <script src="contact.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to Content</a>
@@ -32,6 +33,7 @@
         <a href="#seasons">Seasons</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
+        <a href="#support">Support</a>
       </nav>
       <a class="button button--small" href="https://github.com/mrHindenburg/deskweather/releases/latest">Download</a>
     </div>
@@ -236,8 +238,32 @@
     <section id="support" class="section section--support">
       <div class="wrap wrap--narrow">
         <h2>Need a Hand?</h2>
-        <p class="section__lead">Questions, ideas, or something not working as it should? We'd love to hear from you.</p>
-        <a class="button button--ghost" href="https://github.com/mrHindenburg/deskweather/issues">Contact Support</a>
+        <p class="section__lead">Questions, ideas, or something not working as it should? Write to us and we'll get back to you by email.</p>
+
+        <!-- Sent through Web3Forms (web3forms.com). The access key only lets this form deliver to our inbox. -->
+        <form class="contact" id="contact" data-access-key="40c5a53a-27ee-465b-872d-518aaebd7399" novalidate>
+          <div class="contact__row">
+            <label class="field">
+              <span>Name</span>
+              <input type="text" name="name" autocomplete="name" maxlength="100" placeholder="Optional">
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" maxlength="200" required placeholder="So we can reply">
+            </label>
+          </div>
+          <label class="field">
+            <span>Message</span>
+            <textarea name="message" rows="6" maxlength="5000" required placeholder="What can we help with?"></textarea>
+          </label>
+          <!-- Left empty by people; bots tend to tick it. -->
+          <input type="checkbox" name="botcheck" class="contact__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="contact__foot">
+            <p class="contact__status" role="status" aria-live="polite"></p>
+            <button class="button" type="submit">Send Message</button>
+          </div>
+        </form>
+        <p class="contact__note">Or open an issue on <a href="https://github.com/mrHindenburg/deskweather/issues">GitHub</a>.</p>
       </div>
     </section>
   </main>
