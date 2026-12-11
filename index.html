@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deskweather: The Weather Outside, on Your Mac Desktop</title>
+  <meta name="description" content="Deskweather is a menu bar app for Mac. Snow, rain, falling leaves and petals drift across your desktop and settle on your Dock, windows and widgets, following the real weather outside.">
+  <meta name="theme-color" content="#14173a">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-512.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deskweather">
+  <meta property="og:description" content="The weather outside, falling on your Mac desktop.">
+  <meta property="og:image" content="https://mrhindenburg.github.io/deskweather/icon-512.png">
+  <meta property="og:url" content="https://mrhindenburg.github.io/deskweather/">
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Content</a>
+
+  <header class="top">
+    <div class="wrap top__row">
+      <a class="brand" href="#">
+        <img src="icon.svg" alt="" width="30" height="30">
+        <span>Deskweather</span>
+      </a>
+      <nav class="top__nav" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#seasons">Seasons</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button button--small" href="https://github.com/mrHindenburg/deskweather/releases/latest">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <img class="hero__icon" src="icon.svg" alt="Deskweather app icon" width="128" height="128">
+        <h1>The Weather Outside,<br><span class="glow">on Your Desktop</span></h1>
+        <p class="hero__lead">
+          Deskweather is a menu bar app for Mac. Snow, rain, falling leaves and petals drift across your
+          desktop and settle on the Dock, your windows and widgets, just like the weather outside.
+        </p>
+        <div class="hero__actions">
+          <a class="button" href="https://github.com/mrHindenburg/deskweather/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            Download for Mac
+          </a>
+          <a class="button button--ghost" href="#pricing">What's in Pro</a>
+        </div>
+        <p class="hero__note">Free 7-day trial of everything &middot; macOS 14 or later</p>
+
+        <figure class="demo">
+          <div class="demo__screen">
+            <canvas id="desk" aria-label="A preview of a Mac desktop with weather effects falling and settling on a window, a widget and the Dock"></canvas>
+          </div>
+          <div class="demo__controls" role="group" aria-label="Try an effect">
+            <button type="button" class="chip" data-effect="snow" aria-pressed="true">Snow</button>
+            <button type="button" class="chip" data-effect="rain" aria-pressed="false">Rain</button>
+            <button type="button" class="chip" data-effect="storm" aria-pressed="false">Thunderstorm</button>
+            <button type="button" class="chip" data-effect="leaves" aria-pressed="false">Falling Leaves</button>
+            <button type="button" class="chip" data-effect="petals" aria-pressed="false">Petals</button>
+            <button type="button" class="chip" data-effect="fireflies" aria-pressed="false">Fireflies</button>
+            <span class="demo__divider" aria-hidden="true"></span>
+            <button type="button" class="chip chip--action" id="clear-dock">Clear the Dock</button>
+          </div>
+          <figcaption>A live preview. In the app, it all happens on your real desktop.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="wrap">
+        <h2>Weather That Feels at Home on Your Mac</h2>
+        <p class="section__lead">Quiet, light and made to sit behind your work, not in its way.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="card__icon tint-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2v1.5M2 8h1.5M3.8 3.8l1 1M12.2 3.8l-1 1"/><path d="M7 20h10a4 4 0 0 0 .5-7.97A5 5 0 0 0 8.1 13 3.5 3.5 0 0 0 7 20Z"/></svg></div>
+            <h3>Follows the Real Weather</h3>
+            <p>In Automatic mode, Deskweather checks the weather where you are and shows what's really falling outside: snow, sleet, rain, a thunderstorm or fog.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon tint-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="18" height="7" rx="2.5"/><path d="M4 12c2-2.5 4-1 6-2.5s4.5-1 6 0 3 .5 4 2.5"/><path d="M8 4.5v2M6.9 5h2.2M15 3v2M13.9 3.5h2.2"/></svg></div>
+            <h3>Settles Where It Lands</h3>
+            <p>Flakes pile up on the Dock and on the tops of windows, widgets and desktop icons, then slide off the edges. Rain splashes instead.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon tint-orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg></div>
+            <h3>Something for Every Season</h3>
+            <p>Petals and butterflies in spring, fireflies and soap bubbles in summer, falling leaves and migrating birds in autumn.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon tint-pink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/><path d="M5.5 15l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4L3.5 17l1.4-.6Z"/></svg></div>
+            <h3>Decorations</h3>
+            <p>Frost on the glass, icicles and a garland on the Dock, gardens that change with the seasons, sunflowers, pumpkins and mushrooms. Frost and icicles follow the temperature outside.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon tint-purple"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="12" rx="3"/><path d="M5 10h14M9 16l-2 4M15 16l2 4M8.5 13h.01M15.5 13h.01"/></svg></div>
+            <h3>Clean-Up Shows</h3>
+            <p>When the Dock fills up, a little train, a snowman, a hedgehog or a gust of wind comes by and clears it away.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon tint-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5Z"/></svg></div>
+            <h3>Video Wallpaper</h3>
+            <p>Play a video as your wallpaper with your own music, and give the lock screen a matching picture.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon tint-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21 10.5v3"/><path d="M11.5 9 9 12.5h3L9.5 15"/></svg></div>
+            <h3>Easy on Your Battery</h3>
+            <p>Pick what keeps running on battery power. Everything else pauses until you plug in again.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon tint-orange"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 8.5h18M15 6.3h3"/></svg></div>
+            <h3>Lives in the Menu Bar</h3>
+            <p>Switch effects, intensity and decorations from the menu bar. Shake the Dock clean in one click, and start at login if you like.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="seasons" class="section">
+      <div class="wrap">
+        <h2>Four Seasons, One App</h2>
+        <p class="section__lead">Snow, sleet, rain, thunderstorms and fog can come at any time of year. Each season adds its own touches.</p>
+        <div class="seasons">
+          <article class="season season--winter">
+            <h3>Winter</h3>
+            <dl>
+              <dt>On the Glass</dt><dd>Frost, Icicles, Garland</dd>
+              <dt>Clean-Up</dt><dd>Train, Snowman</dd>
+            </dl>
+          </article>
+          <article class="season season--spring">
+            <h3>Spring</h3>
+            <dl>
+              <dt>Falling</dt><dd>Petals</dd>
+              <dt>On the Glass</dt><dd>Garden, Flower Bed</dd>
+              <dt>In the Air</dt><dd>Butterflies</dd>
+              <dt>Clean-Up</dt><dd>Gust of Wind</dd>
+            </dl>
+          </article>
+          <article class="season season--summer">
+            <h3>Summer</h3>
+            <dl>
+              <dt>On the Glass</dt><dd>Garden with a Mower, Sunflowers</dd>
+              <dt>In the Air</dt><dd>Fireflies, Soap Bubbles</dd>
+            </dl>
+          </article>
+          <article class="season season--autumn">
+            <h3>Autumn</h3>
+            <dl>
+              <dt>Falling</dt><dd>Falling Leaves</dd>
+              <dt>On the Glass</dt><dd>Garden, Pumpkins &amp; Mushrooms</dd>
+              <dt>In the Air</dt><dd>Migrating Birds</dd>
+              <dt>Clean-Up</dt><dd>Hedgehog</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="wrap">
+        <h2>Try Everything for a Week</h2>
+        <p class="section__lead">Every download starts with a 7-day trial of Pro. When it ends, your settings stay as they are: Pro features simply wait until you unlock them.</p>
+        <div class="plans">
+          <article class="plan">
+            <h3>Free</h3>
+            <p class="plan__price">$0</p>
+            <p class="plan__sub">Yours to keep after the trial.</p>
+            <ul class="ticks">
+              <li>Snow on the desktop and the Dock</li>
+              <li>Manual mode and intensity</li>
+              <li>Choose where snow settles</li>
+              <li>Shake the Dock clean</li>
+              <li>Battery settings</li>
+            </ul>
+          </article>
+          <article class="plan plan--pro">
+            <h3>Deskweather Pro</h3>
+            <p class="plan__price">One-Time Purchase</p>
+            <p class="plan__sub">One payment, yours to keep. No subscription, no account.</p>
+            <ul class="ticks">
+              <li>Automatic mode with the real weather where you are</li>
+              <li>Rain, sleet, thunderstorms, fog, petals and leaves</li>
+              <li>Decorations on the glass and in the air</li>
+              <li>Clean-up shows</li>
+              <li>Video wallpaper with sound and your music</li>
+              <li>A matching lock screen picture</li>
+            </ul>
+            <p class="plan__how">Buy it right inside the app: choose Get Pro in the menu bar or in Settings.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="wrap wrap--narrow">
+        <h2>Questions</h2>
+        <details>
+          <summary>How do I buy Pro?</summary>
+          <p>Open Deskweather and choose Get Pro in the menu bar or in Settings. You pay on a secure page by Polar, and Pro turns on by itself on that Mac.</p>
+        </details>
+        <details>
+          <summary>Is it a subscription?</summary>
+          <p>No. Pro is a single payment. There's no subscription and no account to create.</p>
+        </details>
+        <details>
+          <summary>I lost my license key. What now?</summary>
+          <p>It's in Polar's customer portal: open the link in your receipt email, or sign in there with the email you paid with. Then paste the key into Deskweather in Settings, under License Key.</p>
+        </details>
+        <details>
+          <summary>Who handles payments?</summary>
+          <p><a href="https://polar.sh">Polar</a> is our merchant of record. It takes care of payments, taxes and receipts. Write to us about anything to do with billing.</p>
+        </details>
+        <details>
+          <summary>What does Deskweather do with my location?</summary>
+          <p>Only Automatic mode uses it, to look up the current weather. Your approximate location, or the city you pick instead, goes to WeatherAPI.com and nowhere else. There's no account, no analytics and no tracking.</p>
+        </details>
+        <details>
+          <summary>Why does it ask for Accessibility access?</summary>
+          <p>To find the Dock, the tops of your windows and the desktop icons, so snow can settle on them. Deskweather only reads where they are and how big they are.</p>
+        </details>
+        <details>
+          <summary>Which Macs does it run on?</summary>
+          <p>Any Mac with macOS 14 Sonoma or later.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="support" class="section section--support">
+      <div class="wrap wrap--narrow">
+        <h2>Need a Hand?</h2>
+        <p class="section__lead">Questions, ideas, or something not working as it should? We'd love to hear from you.</p>
+        <a class="button button--ghost" href="https://github.com/mrHindenburg/deskweather/issues">Contact Support</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <span class="brand brand--quiet"><img src="icon.svg" alt="" width="22" height="22"> Deskweather</span>
+      <span>&copy; 2026 Deskweather. Payments by Polar.</span>
+    </div>
+  </footer>
+</body>
+</html>
